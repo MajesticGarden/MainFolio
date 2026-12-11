@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>NativePlay — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-light: #f5f5f7;
+      --bg-dark: #111114;
+      --card-light: #ffffff;
+      --card-dark: #1c1c20;
+      --text-light: #111114;
+      --text-dark: #f5f5f7;
+      --muted-light: #5a5a63;
+      --muted-dark: #9c9ca6;
+      --bg: var(--bg-light);
+      --card: var(--card-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --card: var(--card-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+      }
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --card: light-dark(var(--card-light), var(--card-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+      }
+    }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px;
+      border-radius: 16px;
+      background: var(--card);
+    }
+    h1 { margin-top: 0; font-size: 28px; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    .meta { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NativePlay Privacy Policy</h1>
+    <p class="meta">Effective date: 11 December 2026</p>
+
+    <h2>Zero Data Collection</h2>
+    <p>
+      NativePlay does not collect, store, transmit, or sell any personal data, browsing history,
+      watch history, analytics, telemetry, or crash reports. Everything runs 100% locally inside Safari
+      on your Apple device.
+    </p>
+
+    <h2>Local Preferences Only</h2>
+    <p>
+      Your extension settings (such as preferred player style, resolution preference, subtitle language,
+      and Picture-in-Picture behaviour) are stored solely on your device using Safari's local extension
+      storage API (<code>browser.storage.local</code>).
+    </p>
+
+    <h2>Website Permissions</h2>
+    <p>
+      NativePlay requests Safari access only for <code>youtube.com</code> and
+      <code>youtube-nocookie.com</code> so it can apply native HTML5 video controls, quality selection,
+      Picture-in-Picture, and layout preferences on video pages you visit. NativePlay never sends any
+      page data to any external server.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For support or privacy enquiries, contact Mo Movahed via
+      <a href="https://momovahed.com">momovahed.com</a>.
+    </p>
+  </main>
+</body>
+</html>
