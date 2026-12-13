@@ -16,27 +16,15 @@ const H_SETS = 2;
 const V_SETS = 2;
 
 const columnData = Array.from({ length: COLS }, (_, ci) =>
-  galleryImages.filter((_, i) => i % COLS === ci)
+  galleryImages
+    .map((img, globalIndex) => ({ ...img, plateNumber: String(globalIndex + 1).padStart(3, '0') }))
+    .filter((_, i) => i % COLS === ci)
 );
 
 // ─── ArtboardItem ────────────────────────────────────────────────────────────
-const ArtboardItem = React.memo(function ArtboardItem({ file, isMono, index }) {
+const ArtboardItem = React.memo(function ArtboardItem({ file, isMono, plateNumber }) {
   const [loaded, setLoaded] = useState(false);
   const [hovered, setHovered] = useState(false);
-
-  const exif = useMemo(() => {
-    const isos = [100, 400, 800, 1600];
-    const shutters = ['1/125', '1/250', '1/500', '1/1000'];
-    const lenses = ['24MM', '35MM', '50MM', '85MM'];
-    const aperture = ['f/1.4', 'f/1.8', 'f/2.8', 'f/4.0'];
-    return {
-      frame: String((index % 99) + 1).padStart(3, '0'),
-      iso: isos[index % isos.length],
-      shutter: shutters[index % shutters.length],
-      lens: lenses[index % lenses.length],
-      aperture: aperture[index % aperture.length],
-    };
-  }, [index]);
 
   return (
     <div
@@ -62,7 +50,7 @@ const ArtboardItem = React.memo(function ArtboardItem({ file, isMono, index }) {
       <img
         className="gallery-img-parallax"
         src={`/thumbs/${encodeURIComponent(file)}`}
-        alt={`Mo Movahed Frame ${exif.frame}`}
+        alt={`Mo Movahed Plate ${plateNumber}`}
         draggable={false}
         decoding="async"
         onLoad={() => setLoaded(true)}
@@ -96,19 +84,19 @@ const ArtboardItem = React.memo(function ArtboardItem({ file, isMono, index }) {
           left: '12px',
           zIndex: 25,
           pointerEvents: 'none',
-          padding: '3px 7px',
-          background: 'rgba(11, 11, 10, 0.62)',
+          padding: '4px 8px',
+          background: 'rgba(11, 11, 10, 0.72)',
           fontFamily: "'Space Mono', monospace",
-          fontSize: '9px',
+          fontSize: '10px',
           letterSpacing: '0.14em',
-          color: hovered ? '#c85a32' : 'rgba(243, 240, 232, 0.55)',
+          color: hovered ? '#c85a32' : 'rgba(243, 240, 232, 0.74)',
           transition: 'color 0.3s ease',
         }}
       >
-        {exif.frame}A
+        {plateNumber}
       </div>
 
-      {/* Editorial EXIF HUD on Hover */}
+      {/* Clean Loupe Prompt on Hover */}
       <div
         style={{
           position: 'absolute',
@@ -120,28 +108,23 @@ const ArtboardItem = React.memo(function ArtboardItem({ file, isMono, index }) {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '9px 12px',
+          padding: '10px 14px',
           opacity: hovered ? 1 : 0,
           transform: hovered ? 'translateY(0)' : 'translateY(8px)',
-          background: 'rgba(11, 11, 10, 0.84)',
+          background: 'rgba(11, 11, 10, 0.86)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
-          border: '1px solid rgba(243, 240, 232, 0.14)',
+          border: '1px solid rgba(243, 240, 232, 0.16)',
           textTransform: 'uppercase',
           fontFamily: "'Space Mono', monospace",
-          fontSize: '9px',
+          fontSize: '10px',
           color: '#f3f0e8',
           letterSpacing: '0.14em',
           transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
-        <div style={{ display: 'flex', gap: '8px' }}>
-          <span style={{ color: '#c85a32' }}>{exif.lens}</span>
-          <span style={{ opacity: 0.3 }}>/</span>
-          <span>{exif.aperture}</span>
-        </div>
-        <div>{exif.shutter}s</div>
-        <div style={{ opacity: 0.6 }}>ISO {exif.iso}</div>
+        <span>PLATE {plateNumber}</span>
+        <span style={{ color: '#c85a32' }}>OPEN LOUPE ↗</span>
       </div>
     </div>
   );
@@ -343,7 +326,7 @@ export default function Artboard({ onOpenGallery, isMono: controlledMono, setIsM
                     {colItems.map((img, i) => (
                       <ArtboardItem
                         key={`${vSet}-${i}`}
-                        index={i}
+                        plateNumber={img.plateNumber}
                         file={img.file}
                         isMono={isMono}
                       />
@@ -371,6 +354,7 @@ export default function Artboard({ onOpenGallery, isMono: controlledMono, setIsM
         isMono={isMono}
         setIsMono={setIsMono}
         onOpenGallery={onOpenGallery}
+        onOpenContact={() => setIsContactOpen(true)}
       />
 
       <Footer

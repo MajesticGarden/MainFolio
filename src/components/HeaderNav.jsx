@@ -1,25 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function HeaderNav({ isMono, setIsMono, onOpenGallery }) {
+export default function HeaderNav({ isMono, setIsMono, onOpenGallery, onOpenContact }) {
   const navigate = useNavigate();
   const [hoveredId, setHoveredId] = useState(null);
   const [isDesktopWide, setIsDesktopWide] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 1120 : true
+    typeof window !== 'undefined' ? window.innerWidth >= 900 : true
   );
 
   useEffect(() => {
-    const onResize = () => setIsDesktopWide(window.innerWidth >= 1120);
+    const onResize = () => setIsDesktopWide(window.innerWidth >= 900);
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
   const glassBtnBase = {
     fontFamily: "'Space Mono', monospace",
-    fontSize: '10px',
+    fontSize: '11px',
     fontWeight: 700,
     cursor: 'pointer',
-    letterSpacing: '0.15em',
+    letterSpacing: '0.13em',
     textTransform: 'uppercase',
     padding: '11px 16px',
     backdropFilter: 'blur(16px)',
@@ -60,6 +60,7 @@ export default function HeaderNav({ isMono, setIsMono, onOpenGallery }) {
           {[
             { id: 'weddings', label: 'Weddings', path: '/weddings' },
             { id: 'portraits', label: 'Portraits', path: '/portraits' },
+            { id: 'street', label: 'Street', path: '/street' },
           ].map((item, idx) => {
             const hovered = hoveredId === item.id;
             return (
@@ -71,12 +72,12 @@ export default function HeaderNav({ isMono, setIsMono, onOpenGallery }) {
                 style={{
                   background: 'transparent',
                   border: 'none',
-                  borderLeft: idx > 0 ? '1px solid rgba(243, 240, 232, 0.1)' : 'none',
-                  color: hovered ? '#c85a32' : 'rgba(243, 240, 232, 0.68)',
+                  borderLeft: idx > 0 ? '1px solid rgba(243, 240, 232, 0.14)' : 'none',
+                  color: hovered ? '#c85a32' : 'rgba(243, 240, 232, 0.84)',
                   padding: '11px 14px',
                   fontFamily: "'Space Mono', monospace",
-                  fontSize: '10px',
-                  letterSpacing: '0.14em',
+                  fontSize: '11px',
+                  letterSpacing: '0.13em',
                   textTransform: 'uppercase',
                   cursor: 'pointer',
                   transition: 'color 0.2s ease',
@@ -138,27 +139,20 @@ export default function HeaderNav({ isMono, setIsMono, onOpenGallery }) {
         <span>{isMono ? 'B&W' : 'COLOR'}</span>
       </button>
 
-      {/* Thunderbolt Assistant Trigger */}
+      {/* Direct Commission Inquiry CTA */}
       <button
-        data-thunderbolt-launcher
-        onMouseEnter={() => setHoveredId('chat')}
+        onClick={onOpenContact}
+        onMouseEnter={() => setHoveredId('inquire')}
         onMouseLeave={() => setHoveredId(null)}
-        aria-label="Open Assistant Chat"
         style={{
           ...glassBtnBase,
-          background:
-            hoveredId === 'chat'
-              ? '#f3f0e8'
-              : 'rgba(11, 11, 10, 0.78)',
-          border: '1px solid rgba(243, 240, 232, 0.16)',
-          color: hoveredId === 'chat' ? '#0b0b0a' : '#f3f0e8',
-          padding: '11px 15px',
+          background: hoveredId === 'inquire' ? '#d9663c' : '#c85a32',
+          border: '1px solid #c85a32',
+          color: '#ffffff',
+          padding: '11px 18px',
         }}
       >
-        <span style={{ fontSize: '10px', color: hoveredId === 'chat' ? '#0b0b0a' : '#c85a32' }}>
-          ⚡
-        </span>
-        <span>CHAT</span>
+        <span>INQUIRE →</span>
       </button>
     </nav>
   );

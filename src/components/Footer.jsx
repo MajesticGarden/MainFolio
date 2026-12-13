@@ -16,18 +16,18 @@ export default function Footer({ time, isMoving, onOpenContact }) {
 
   const colStyle = {
     fontFamily: "'Space Mono', monospace",
-    fontSize: '10px',
-    letterSpacing: '0.09em',
-    color: 'rgba(243, 240, 232, 0.78)',
+    fontSize: '11px',
+    letterSpacing: '0.08em',
+    color: 'rgba(243, 240, 232, 0.86)',
     lineHeight: 1.55,
     textTransform: 'uppercase',
   };
 
   const labelStyle = {
     display: 'inline-block',
-    color: 'rgba(243, 240, 232, 0.42)',
-    fontSize: '8px',
-    letterSpacing: '0.22em',
+    color: 'rgba(243, 240, 232, 0.64)',
+    fontSize: '10px',
+    letterSpacing: '0.18em',
     marginBottom: '4px',
   };
 
@@ -41,9 +41,9 @@ export default function Footer({ time, isMoving, onOpenContact }) {
     border: 'none',
     padding: 0,
     fontFamily: "'Space Mono', monospace",
-    fontSize: '10px',
-    letterSpacing: '0.09em',
-    color: hoveredItem === id ? '#c85a32' : 'rgba(243, 240, 232, 0.82)',
+    fontSize: '11px',
+    letterSpacing: '0.08em',
+    color: hoveredItem === id ? '#c85a32' : 'rgba(243, 240, 232, 0.9)',
     cursor: 'pointer',
     textTransform: 'uppercase',
     transition: 'color 0.2s ease',
@@ -133,9 +133,9 @@ export default function Footer({ time, isMoving, onOpenContact }) {
             border: 'none',
             padding: 0,
             fontFamily: "'Space Mono', monospace",
-            fontSize: '10px',
+            fontSize: '11px',
             fontWeight: 700,
-            letterSpacing: '0.11em',
+            letterSpacing: '0.1em',
             color: hoveredItem === 'inquire' ? '#ffffff' : '#c85a32',
             cursor: 'pointer',
             textAlign: 'left',
@@ -157,7 +157,7 @@ export default function Footer({ time, isMoving, onOpenContact }) {
           onMouseEnter={() => setHoveredItem('mail')}
           onMouseLeave={() => setHoveredItem(null)}
           style={{
-            color: hoveredItem === 'mail' ? '#f3f0e8' : 'rgba(243, 240, 232, 0.65)',
+            color: hoveredItem === 'mail' ? '#f3f0e8' : 'rgba(243, 240, 232, 0.78)',
             textDecoration: 'none',
             borderBottom:
               hoveredItem === 'mail' ? '1px solid #f3f0e8' : '1px solid transparent',

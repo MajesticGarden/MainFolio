@@ -115,7 +115,7 @@ export default function GalleryView({ initialFilter = 'ALL', onBackToCanvas, isM
 
     while (idx < filteredImages.length && chapters.length < 18) {
       const pattern = step % 3;
-      const meta = EDITORIAL_NOTES[step % EDITORIAL_NOTES.length];
+      const meta = step < EDITORIAL_NOTES.length ? EDITORIAL_NOTES[step] : null;
 
       if (pattern === 0) {
         chapters.push({
@@ -211,10 +211,6 @@ export default function GalleryView({ initialFilter = 'ALL', onBackToCanvas, isM
 
             <button className="pill-control" onClick={() => setIsMono((m) => !m)}>
               {isMono ? 'FILM: B&W' : 'FILM: COLOR'}
-            </button>
-
-            <button data-thunderbolt-launcher className="pill-control">
-              ⚡ CHAT
             </button>
 
             <button
@@ -316,16 +312,24 @@ export default function GalleryView({ initialFilter = 'ALL', onBackToCanvas, isM
                     </div>
                     <div className="chapter-cinema-meta">
                       <div>
-                        <div style={{ fontSize: '10px', letterSpacing: '0.16em', opacity: 0.6, marginBottom: '6px' }}>
-                          PLATE {frameLabel} // {chapter.meta.chapter}
+                        <div style={{ fontSize: '11px', letterSpacing: '0.15em', opacity: 0.72, marginBottom: '6px' }}>
+                          {chapter.meta ? `PLATE ${frameLabel} // ${chapter.meta.chapter}` : `PLATE ${frameLabel} // CINEMASCOPE STUDY`}
                         </div>
-                        <h2 className="editorial-serif" style={{ fontSize: 'clamp(26px, 3vw, 38px)' }}>
-                          {chapter.meta.title}
-                        </h2>
+                        {chapter.meta && (
+                          <h2 className="editorial-serif" style={{ fontSize: 'clamp(26px, 3vw, 38px)' }}>
+                            {chapter.meta.title}
+                          </h2>
+                        )}
                       </div>
-                      <p style={{ fontSize: '11px', lineHeight: 1.7, maxWidth: '46ch', opacity: 0.78 }}>
-                        {chapter.meta.caption}
-                      </p>
+                      {chapter.meta ? (
+                        <p style={{ fontSize: '12px', lineHeight: 1.7, maxWidth: '46ch', opacity: 0.84 }}>
+                          {chapter.meta.caption}
+                        </p>
+                      ) : (
+                        <span style={{ fontSize: '11px', letterSpacing: '0.14em', opacity: 0.68 }}>
+                          CLICK PLATE FOR FULLSCREEN LOUPE ↗
+                        </span>
+                      )}
                     </div>
                   </article>
                 );
@@ -355,26 +359,35 @@ export default function GalleryView({ initialFilter = 'ALL', onBackToCanvas, isM
                     <div className="chapter-asym-meta">
                       <div
                         style={{
-                          fontSize: '10px',
-                          letterSpacing: '0.16em',
+                          fontSize: '11px',
+                          letterSpacing: '0.15em',
                           color: '#c85a32',
                           marginBottom: '12px',
                         }}
                       >
-                        PLATE {frameLabel} — DIRECTOR&apos;S NOTE
+                        {chapter.meta ? `PLATE ${frameLabel} — DIRECTOR'S NOTE` : `PLATE ${frameLabel} — MONOGRAPH STUDY`}
                       </div>
-                      <h2
-                        className="editorial-serif"
-                        style={{ fontSize: 'clamp(30px, 3.6vw, 46px)', marginBottom: '16px' }}
-                      >
-                        {chapter.meta.title}
-                      </h2>
-                      <p style={{ fontSize: '12px', lineHeight: 1.8, opacity: 0.82, marginBottom: '20px' }}>
-                        {chapter.meta.caption}
-                      </p>
-                      <div style={{ fontSize: '10px', letterSpacing: '0.14em', opacity: 0.55 }}>
-                        {chapter.meta.spec}
-                      </div>
+                      {chapter.meta && (
+                        <>
+                          <h2
+                            className="editorial-serif"
+                            style={{ fontSize: 'clamp(30px, 3.6vw, 46px)', marginBottom: '16px' }}
+                          >
+                            {chapter.meta.title}
+                          </h2>
+                          <p style={{ fontSize: '12px', lineHeight: 1.8, opacity: 0.86, marginBottom: '20px' }}>
+                            {chapter.meta.caption}
+                          </p>
+                          <div style={{ fontSize: '11px', letterSpacing: '0.14em', opacity: 0.68 }}>
+                            {chapter.meta.spec}
+                          </div>
+                        </>
+                      )}
+                      {!chapter.meta && (
+                        <div style={{ fontSize: '11px', letterSpacing: '0.14em', opacity: 0.72 }}>
+                          GLASGOW ARCHIVE · CLICK FOR FULLSCREEN LOUPE ↗
+                        </div>
+                      )}
                     </div>
                   </article>
                 );

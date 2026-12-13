@@ -9,7 +9,7 @@
   --bg-elevated: #141412;
   --bg-paper: #f2efe9;
   --text: #f3f0e8;
-  --text-muted: rgba(243, 240, 232, 0.56);
+  --text-muted: rgba(243, 240, 232, 0.72);
   --text-ink: #141413;
   --accent: #f3f0e8;
   --tungsten: #c85a32;
@@ -142,11 +142,11 @@ html, body, #root {
 .pill-control {
   background: transparent;
   color: var(--text-muted);
-  border: 1px solid var(--hairline);
-  padding: 7px 14px;
+  border: 1px solid rgba(243, 240, 232, 0.18);
+  padding: 8px 15px;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.22s ease;
@@ -310,17 +310,19 @@ html, body, #root {
     left: 14px !important;
   }
   .footer-pod-left {
-    bottom: 16px !important;
+    bottom: 14px !important;
     left: 14px !important;
-    padding: 10px 14px !important;
-    max-width: calc(100vw - 90px) !important;
+    right: 14px !important;
+    padding: 12px 14px !important;
+    max-width: calc(100vw - 28px) !important;
     gap: 14px !important;
+    flex-wrap: wrap !important;
   }
   .footer-pod-left > div {
-    font-size: 8px !important;
+    font-size: 10px !important;
   }
   .footer-pod-left > div:not(:first-child) {
-    border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
     padding-left: 12px !important;
   }
 }
