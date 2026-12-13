@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import HomeGateway from './pages/HomeGateway';
 import Artboard from './pages/Artboard';
 import GalleryView from './pages/GalleryView';
+import ProjectsPage from './pages/ProjectsPage';
+import WorkPage from './pages/WorkPage';
 import './index.css';
 
 function PortfolioRoutes() {
@@ -10,8 +13,9 @@ function PortfolioRoutes() {
 
   return (
     <Routes>
+      <Route path="/" element={<HomeGateway />} />
       <Route
-        path="/"
+        path="/portfolio"
         element={
           <Artboard
             onOpenGallery={() => navigate('/gallery')}
@@ -20,12 +24,14 @@ function PortfolioRoutes() {
           />
         }
       />
+      <Route path="/projects" element={<ProjectsPage />} />
+      <Route path="/work" element={<WorkPage />} />
       <Route
         path="/gallery"
         element={
           <GalleryView
             initialFilter="ALL"
-            onBackToCanvas={() => navigate('/')}
+            onBackToCanvas={() => navigate('/portfolio')}
             isMono={isMono}
             setIsMono={setIsMono}
           />
@@ -36,7 +42,7 @@ function PortfolioRoutes() {
         element={
           <GalleryView
             initialFilter="WEDDINGS"
-            onBackToCanvas={() => navigate('/')}
+            onBackToCanvas={() => navigate('/portfolio')}
             isMono={isMono}
             setIsMono={setIsMono}
           />
@@ -47,7 +53,7 @@ function PortfolioRoutes() {
         element={
           <GalleryView
             initialFilter="PORTRAITS"
-            onBackToCanvas={() => navigate('/')}
+            onBackToCanvas={() => navigate('/portfolio')}
             isMono={isMono}
             setIsMono={setIsMono}
           />
@@ -58,22 +64,13 @@ function PortfolioRoutes() {
         element={
           <GalleryView
             initialFilter="STREET"
-            onBackToCanvas={() => navigate('/')}
+            onBackToCanvas={() => navigate('/portfolio')}
             isMono={isMono}
             setIsMono={setIsMono}
           />
         }
       />
-      <Route
-        path="*"
-        element={
-          <Artboard
-            onOpenGallery={() => navigate('/gallery')}
-            isMono={isMono}
-            setIsMono={setIsMono}
-          />
-        }
-      />
+      <Route path="*" element={<HomeGateway />} />
     </Routes>
   );
 }

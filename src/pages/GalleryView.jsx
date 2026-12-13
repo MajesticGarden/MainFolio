@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import galleryImages from '../data/gallery.js';
 import PhotoLightbox from '../components/PhotoLightbox';
 import ContactModal from '../components/ContactModal';
@@ -59,6 +60,7 @@ const EDITORIAL_NOTES = [
 ];
 
 export default function GalleryView({ initialFilter = 'ALL', onBackToCanvas, isMono, setIsMono }) {
+  const navigate = useNavigate();
   const [activePhoto, setActivePhoto] = useState(null);
   const [filter, setFilter] = useState(initialFilter);
   const [mode, setMode] = useState('STORIES'); // 'STORIES' | 'INDEX'
@@ -176,22 +178,33 @@ export default function GalleryView({ initialFilter = 'ALL', onBackToCanvas, isM
             gap: '14px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => navigate('/')}
+              className="pill-control"
+              title="Return to Main Homepage"
+            >
+              ← HOME
+            </button>
             <button
               onClick={onBackToCanvas}
               className="pill-control"
               title="Return to Interactive Infinite Canvas"
             >
-              ← ARTBOARD
+              ARTBOARD
             </button>
-            <div>
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left' }}
+            >
               <div
                 className="editorial-serif"
                 style={{ fontSize: '26px', color: 'var(--text)', letterSpacing: '-0.01em' }}
               >
                 Mo Movahed
               </div>
-            </div>
+            </button>
           </div>
 
           {/* Mode Switcher + B&W + Direct Booking */}

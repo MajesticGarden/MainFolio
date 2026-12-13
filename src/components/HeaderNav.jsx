@@ -45,6 +45,25 @@ export default function HeaderNav({ isMono, setIsMono, onOpenGallery, onOpenCont
         pointerEvents: 'auto',
       }}
     >
+      {/* Return to Three-Pillar Home Gateway */}
+      <button
+        onClick={() => navigate('/')}
+        onMouseEnter={() => setHoveredId('home')}
+        onMouseLeave={() => setHoveredId(null)}
+        title="Back to Home"
+        style={{
+          ...glassBtnBase,
+          background:
+            hoveredId === 'home'
+              ? 'rgba(243, 240, 232, 0.14)'
+              : 'rgba(11, 11, 10, 0.78)',
+          border: '1px solid rgba(243, 240, 232, 0.16)',
+          color: '#f3f0e8',
+        }}
+      >
+        <span>← Home</span>
+      </button>
+
       {/* Desktop Quick-Entry Links for Key Client Segments */}
       {isDesktopWide && (
         <div

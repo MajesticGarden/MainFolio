@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAFidZcdip9MpjHkU';
 
 const COMMISSION_TYPES = [
+  { id: 'VENTURE', label: 'Venture / Product' },
   { id: 'WEDDING', label: 'Wedding / Elopement' },
   { id: 'PORTRAIT', label: 'Portrait / Editorial' },
   { id: 'AERIAL', label: 'Aerial / Commercial' },
@@ -21,6 +22,12 @@ export default function ContactModal({ isOpen, onClose, defaultCategory = 'WEDDI
 
   const widgetContainerRef = useRef(null);
   const widgetIdRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen && defaultCategory) {
+      setCommissionType(defaultCategory);
+    }
+  }, [isOpen, defaultCategory]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -75,6 +82,7 @@ export default function ContactModal({ isOpen, onClose, defaultCategory = 'WEDDI
   if (!isOpen) return null;
 
   const isWedding = commissionType === 'WEDDING';
+  const isVenture = commissionType === 'VENTURE';
   const selectedCommissionLabel =
     COMMISSION_TYPES.find((c) => c.id === commissionType)?.label || commissionType;
 
@@ -391,7 +399,11 @@ export default function ContactModal({ isOpen, onClose, defaultCategory = 'WEDDI
                   marginBottom: '6px',
                 }}
               >
-                {isWedding ? '04 // Date & Venue / Highland Location' : '04 // Target Shoot Window, Usage & Budget'}
+                {isWedding
+                  ? '04 // Date & Venue / Highland Location'
+                  : isVenture
+                  ? '04 // Project Stage, Timeline & Goals'
+                  : '04 // Target Shoot Window, Usage & Budget'}
               </label>
               <input
                 type="text"
@@ -401,6 +413,8 @@ export default function ContactModal({ isOpen, onClose, defaultCategory = 'WEDDI
                 placeholder={
                   isWedding
                     ? 'E.G. AUTUMN 2027 · GLENCOE / GLASGOW / ITALY'
+                    : isVenture
+                    ? 'E.G. Q2 LAUNCH · MACOS PRODUCT / VENTURE PARTNERSHIP'
                     : 'E.G. NOV 2026 · GLOBAL CAMPAIGN / CAA AERIAL STILLS'
                 }
                 style={inputStyle}
